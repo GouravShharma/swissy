@@ -12,9 +12,22 @@ import React, { useState } from "react";
 import { FaRegEye } from "react-icons/fa";
 import { FaEyeSlash } from "react-icons/fa6";
 import { Link } from "react-router-dom";
+import axios from "axios";
 
 const SignIn = () => {
   const [showPassword, setShowPassword] = useState(false);
+
+  const handleSignIn = async () => {
+    try {
+      const result = await axios.post(
+        `${"http://localhost:8000"}/api/signin`,
+        ({ email, passwoed }, { Credential: true }),
+      );
+      console.log(result)
+    } catch (error) {
+      console.log(error);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-[#fffaf5] flex items-center justify-center p-4">
@@ -66,6 +79,7 @@ const SignIn = () => {
 
               <input
                 type="email"
+                required
                 placeholder="Enter your email"
                 className="w-full px-4 py-3 rounded-xl border border-gray-200 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-100 transition"
               />
@@ -89,6 +103,7 @@ const SignIn = () => {
               <div className="relative">
                 <input
                   type={showPassword ? "text" : "password"}
+                  required
                   placeholder="Enter your password"
                   className="w-full px-4 py-3 rounded-xl border border-gray-200 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-100 transition"
                 />
@@ -99,8 +114,7 @@ const SignIn = () => {
                   className="absolute right-4 top-3 text-sm font-semibold text-orange-600"
                 >
                   {/* {showPassword ? "Hide" : "Show"} */}
-                  {showPassword ? <FaRegEye /> : <FaEyeSlash />
-}
+                  {showPassword ? <FaRegEye /> : <FaEyeSlash />}
                 </button>
               </div>
             </div>
@@ -121,7 +135,7 @@ const SignIn = () => {
             {/* Login Button */}
             <button
               type="submit"
-              className="w-full bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 rounded-xl shadow-lg shadow-orange-200 transition duration-300"
+              className="w-full bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 rounded-xl shadow-lg shadow-orange-200 transition duration-300" onClick={() => handleSignIn()}
             >
               Sign In →
             </button>
