@@ -15,14 +15,17 @@ import { Link } from "react-router-dom";
 import axios from "axios";
 
 const SignIn = () => {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
 
-  const handleSignIn = async () => {
+  const handleSignIn = async (e) => {
+    e.preventDefault();
     try {
       const result = await axios.post(
-        `${"http://localhost:8000"}/api/signin`,
-        ({ email, passwoed }, { Credential: true }),
-      );
+        `${"http://localhost:8000"}/api/auth/signin`,
+        { email, password }, { withCredential: true });
+      
       console.log(result)
     } catch (error) {
       console.log(error);
@@ -70,7 +73,7 @@ const SignIn = () => {
             Sign in to continue your food journey.
           </p>
 
-          <form className="space-y-6">
+          <form className="space-y-6" onSubmit={handleSignIn}>
             {/* Email */}
             <div>
               <label className="block text-sm font-semibold text-gray-700 mb-2">
@@ -79,6 +82,10 @@ const SignIn = () => {
 
               <input
                 type="email"
+                value = {email}
+                onChange = {(e) => {
+                  setEmail(e.target.value)
+                }}
                 required
                 placeholder="Enter your email"
                 className="w-full px-4 py-3 rounded-xl border border-gray-200 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-100 transition"
@@ -103,6 +110,10 @@ const SignIn = () => {
               <div className="relative">
                 <input
                   type={showPassword ? "text" : "password"}
+                  value = {password}
+                  onChange={(e) => {
+                    setPassword(e.target.value)
+                  }}
                   required
                   placeholder="Enter your password"
                   className="w-full px-4 py-3 rounded-xl border border-gray-200 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-100 transition"
@@ -135,7 +146,7 @@ const SignIn = () => {
             {/* Login Button */}
             <button
               type="submit"
-              className="w-full bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 rounded-xl shadow-lg shadow-orange-200 transition duration-300" onClick={() => handleSignIn()}
+              className="w-full bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 rounded-xl shadow-lg shadow-orange-200 transition duration-300"
             >
               Sign In →
             </button>
