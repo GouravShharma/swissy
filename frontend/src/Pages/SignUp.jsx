@@ -128,7 +128,7 @@ const SignUp = () => {
               to="/signin"
               className="text-orange-600 font-bold hover:underline"
             >
-              Login
+              Loginn
             </Link>
           </p>
         </div>
