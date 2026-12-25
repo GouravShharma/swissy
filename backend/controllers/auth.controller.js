@@ -10,7 +10,7 @@ export const signUp = async (req, res) => {
     const { fullName, email, password, mobile, role } = req.body;
     // ab check karo ki email pehele se hai to login karne bolo;
 
-    const user = await User.findOne({ email });
+    let user = await User.findOne({ email });
     if (user) {
       return res.status(400).json({
         message: "user already exist",
@@ -20,7 +20,7 @@ export const signUp = async (req, res) => {
       return res.status(400).json({ message: "Password atleast 6 Character" });
     }
     if (mobile.length < 10) {
-      return res.status(400).json({ message: "Password atleast 10 digits" });
+      return res.status(400).json({ message: "Mobile atleast 10 digits" });
     }
     const hashPassword = await bcrypt.hash(password, 10);
     user = await User.create({
